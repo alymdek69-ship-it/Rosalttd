@@ -83,79 +83,29 @@ article b{font-size:1rem}article div{font-size:1.35rem;margin-top:4px}
 </section>
 </main>
 <script>
-(async()=>{
+(()=>{
 const $=id=>document.getElementById(id);
-const db=await window.claude?.use("db"), user=await window.claude?.use("user");
-if(!db){$("status").textContent="Здесь список недоступен. Войдите в аккаунт Claude.";return}
-const edit=(await user?.isOwner())??false;
-$("f").hidden=!edit;
-let docs=[],cur=null,tab="";
-function tabs(){
- $("tabs").replaceChildren(...["","Rare","Epic","Legendary","Mythic","Godly","Exclusive","Crate"].map(r=>{
-  const b=document.createElement("button");b.type="button";b.textContent=r||"Все";b.setAttribute("aria-pressed",r===tab);
-  b.style.cssText="width:auto;padding:7px 12px"+(r===tab?"":";background:var(--card);color:var(--ink)");
-  b.onclick=()=>{tab=r;tabs();draw()};return b}));
-}
-tabs();
-const btn=$("f").querySelector("button");
-const fail=()=>{$("status").textContent="Не получилось сохранить или загрузить."};
-function draw(){
- const q=$("q").value.toLowerCase();
- const all=docs.filter(d=>(!tab||d.data().r===tab)&&String(d.data().name).toLowerCase().includes(q));
- $("list").replaceChildren(...all.map(d=>{
-  const i=d.data(),a=document.createElement("article");
-  const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;a.append(e);return e};
-  const src=i.img?"/_blob/"+encodeURIComponent(i.img):String(i.pic||"").startsWith("data:image/jpeg;base64,")?i.pic:"";if(src){const m=add("img","");m.src=src;m.alt=i.name}add("b",i.name);add("div","Валюта: "+i.value);if(i.desc)add("p",i.desc);add("p","Тренд: "+(i.trend||"—"));add("p","Спрос: "+(i.demand||"—"));if(i.r){a.dataset.r=i.r;add("small",i.r)}
-  if(edit)add("button","Изменить").onclick=()=>{cur={id:d.id,r:i.r,img:i.img,pic:i.pic};const f=$("f");f.elements.name.value=i.name;f.elements.value.value=i.value;for(const k of ["desc","trend","demand"])f.elements[k].value=i[k]||"";btn.textContent="Сохранить";f.scrollIntoView();f.elements.value.focus()};
-  if(edit)add("button","Удалить").onclick=()=>db.doc("prices/"+d.id).delete().catch(fail);
-  return a}));
- $("status").textContent=all.length?"":q?"Ничего не найдено.":"Пока пусто.";
-}
-db.collection("prices").onSnapshot(s=>{docs=s.docs;draw();opts()},fail);
-$("q").oninput=draw;
-$("f").onsubmit=async e=>{
- e.preventDefault();
- const f=e.target,item=Object.fromEntries(new FormData(f));
- btn.disabled=true;
- try{const file=item.photo;delete item.photo;if(cur?.r)item.r=cur.r;if(cur?.img)item.img=cur.img;if(cur?.pic)item.pic=cur.pic;
-  if(file?.size){const assets=await window.claude.use("assets");item.img=(await assets.upload(file)).id}
-  await db.doc("prices/"+(cur?cur.id:"p"+Date.now())).set(item);cur=null;btn.textContent="Добавить";f.reset()}catch(x){fail()}
- btn.disabled=false;
-};
-const show=p=>{for(const b of $("nav").children){const on=b.dataset.p===p;$(b.dataset.p).hidden=!on;b.style.opacity=on?1:.5}};
-for(const b of $("nav").children)b.onclick=()=>show(b.dataset.p);
-show("prices");
-const el=(p,tag,text)=>{const e=document.createElement(tag);e.textContent=text;p.append(e);return e};
-const num=v=>{v=String(v);const m=v.match(/чаще всего\D*(\d+)/);if(m)return +m[1];const n=(v.split("(")[0].match(/\d+/g)||[]).map(Number);return n.length?n.reduce((x,y)=>x+y,0)/n.length:0};
-const side={a:[],b:[]};
-function calc(){
- const sum={};
- for(const k of ["a","b"]){
-  sum[k]=0;$("l"+k).replaceChildren();
-  side[k].forEach((id,n)=>{const d=docs.find(x=>x.id===id);if(!d)return;const i=d.data();sum[k]+=num(i.value);
-   const a=el($("l"+k),"article",i.name+": "+num(i.value)+" ");el(a,"button","Убрать").onclick=()=>{side[k].splice(n,1);calc()}});
- }
- const diff=sum.b-sum.a;
- $("res").textContent=!side.a.length||!side.b.length?"Добавь юнитов с обеих сторон":
-  "Ты: "+sum.a+", он: "+sum.b+". "+(Math.abs(diff)<=sum.a*.05?"Примерно честно 🤝":diff>0?"Выгодно ✅ +"+diff:"Невыгодно ❌ "+diff);
-}
-function opts(){
- for(const k of ["a","b"]){const s=$("s"+k);s.replaceChildren(new Option("+ Добавить юнита",""),...docs.map(d=>new Option(d.data().name,d.id)));
-  s.onchange=()=>{if(s.value)side[k].push(s.value);s.value="";calc()}}
- calc();
-}
-const admin=(await user?.canEdit())??false;
-$("nf").hidden=!admin;
-db.collection("news").onSnapshot(s=>{
- $("nl").replaceChildren();
- if(!s.docs.length)el($("nl"),"p","Объявлений пока нет.");
- [...s.docs].sort((x,y)=>y.data().t-x.data().t).forEach(d=>{const a=el($("nl"),"article","");el(a,"p",d.data().text).style.cssText="color:var(--ink);white-space:pre-wrap;margin:0";
-  el(a,"small",new Date(d.data().t).toLocaleDateString("ru"));
-  if(admin)el(a,"button","Удалить").onclick=()=>db.doc("news/"+d.id).delete().catch(()=>alertText())});
-},()=>{$("nl").textContent="Не удалось загрузить объявления."});
-function alertText(){$("res").textContent="";$("nl").prepend("Не получилось сохранить.")}
-$("nf").onsubmit=async e=>{e.preventDefault();const f=e.target;
- try{await db.doc("news/n"+Date.now()).set({text:f.elements.text.value,t:Date.now()});f.reset()}catch(x){alertText()}};
+const KEY='rosa-lttd-v1';
+let state={prices:[],news:[]};
+try{state={...state,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){$('status').textContent='Не удалось сохранить данные на этом устройстве.'}};
+let tab='',editing=null;const side={a:[],b:[]};
+const ranks=['','Rare','Epic','Legendary','Mythic','Godly','Exclusive','Crate'];
+const f=$('f'),nf=$('nf'),btn=f.querySelector('button');
+f.hidden=false;nf.hidden=false;
+$('status').textContent='Локальный режим: цены и объявления сохраняются только на этом устройстве.';
+function tabs(){ $('tabs').replaceChildren(...ranks.map(r=>{let b=document.createElement('button');b.type='button';b.textContent=r||'Все';b.style.cssText='width:auto;padding:7px 12px'+(r===tab?'':' ;background:var(--card);color:var(--ink)');b.onclick=()=>{tab=r;tabs();draw()};return b})) }
+function draw(){const q=$('q').value.toLowerCase();const arr=state.prices.filter(x=>(!tab||x.r===tab)&&x.name.toLowerCase().includes(q));$('list').replaceChildren();arr.forEach(i=>{let a=document.createElement('article');if(i.r)a.dataset.r=i.r;if(i.photo){let im=document.createElement('img');im.src=i.photo;im.alt=i.name;a.append(im)}
+let add=(tag,t)=>{let e=document.createElement(tag);e.textContent=t;a.append(e);return e};add('b',i.name);add('div','Валюта: '+i.value);if(i.desc)add('p',i.desc);add('p','Тренд: '+(i.trend||'—'));add('p','Спрос: '+(i.demand||'—'));if(i.r)add('small',i.r);
+let edit=add('button','Изменить');edit.onclick=()=>{editing=i.id;f.elements.name.value=i.name;f.elements.value.value=i.value;f.elements.desc.value=i.desc||'';f.elements.trend.value=i.trend||'';f.elements.demand.value=i.demand||'';btn.textContent='Сохранить';f.hidden=false;f.scrollIntoView()};let del=add('button','Удалить');del.onclick=()=>{state.prices=state.prices.filter(x=>x.id!==i.id);save();draw();opts()};$('list').append(a)});$('status').textContent=arr.length?'':q?'Ничего не найдено.':'Пока нет предметов. Добавь первый предмет ниже.'}
+function renderNews(){$('nl').replaceChildren();if(!state.news.length){let p=document.createElement('p');p.textContent='Объявлений пока нет.';$('nl').append(p)}[...state.news].sort((a,b)=>b.t-a.t).forEach(n=>{let a=document.createElement('article'),p=document.createElement('p'),small=document.createElement('small'),del=document.createElement('button');p.textContent=n.text;p.style.cssText='color:var(--ink);white-space:pre-wrap;margin:0';small.textContent=new Date(n.t).toLocaleString('ru');del.textContent='Удалить';del.onclick=()=>{state.news=state.news.filter(x=>x.id!==n.id);save();renderNews()};a.append(p,small,del);$('nl').append(a)})}
+const num=v=>{v=String(v);let m=v.match(/чаще всего\D*(\d+)/i);if(m)return +m[1];let n=(v.split('(')[0].match(/\d+/g)||[]).map(Number);return n.length?n.reduce((a,b)=>a+b,0)/n.length:0};
+function calc(){let sums={a:0,b:0};for(let k of ['a','b']){$('l'+k).replaceChildren();side[k].forEach((id,n)=>{let i=state.prices.find(x=>x.id===id);if(!i)return;sums[k]+=num(i.value);let a=document.createElement('article');a.textContent=i.name+': '+num(i.value)+' ';let b=document.createElement('button');b.textContent='Убрать';b.onclick=()=>{side[k].splice(n,1);calc()};a.append(b);$('l'+k).append(a)})}let d=sums.b-sums.a;$('res').textContent=!side.a.length||!side.b.length?'Добавь предметы с обеих сторон':'Ты: '+sums.a+', он: '+sums.b+'. '+(Math.abs(d)<=Math.max(1,sums.a*.05)?'Примерно честно 🤝':d>0?'Выгодно ✅ +'+d:'Невыгодно ❌ '+d)}
+function opts(){for(let k of ['a','b']){let s=$('s'+k);s.replaceChildren(new Option('+ Добавить предмет',''),...state.prices.map(i=>new Option(i.name,i.id)));s.onchange=()=>{if(s.value)side[k].push(s.value);s.value='';calc()}}calc()}
+f.onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(f));let photo=data.photo;delete data.photo;let old=state.prices.find(x=>x.id===editing);let finish=pic=>{let item={...old,...data,id:editing||String(Date.now()),photo:pic||old?.photo||'',r:old?.r||''};if(editing)state.prices=state.prices.map(x=>x.id===editing?item:x);else state.prices.push(item);editing=null;btn.textContent='Добавить';f.reset();save();draw();opts()};if(photo?.size){let reader=new FileReader();reader.onload=()=>finish(reader.result);reader.readAsDataURL(photo)}else finish('')};
+nf.onsubmit=e=>{e.preventDefault();let text=nf.elements.text.value.trim();if(!text)return;state.news.push({id:String(Date.now()),text,t:Date.now()});nf.reset();save();renderNews()};
+$('q').oninput=draw;for(let b of $('nav').children)b.onclick=()=>{for(let x of $('nav').children){let on=x===b;$(x.dataset.p).hidden=!on;x.style.opacity=on?1:.5}};
+tabs();draw();renderNews();opts();for(let b of $('nav').children){let on=b.dataset.p==='prices';$(b.dataset.p).hidden=!on;b.style.opacity=on?1:.5}
 })();
 </script>
 </body>
