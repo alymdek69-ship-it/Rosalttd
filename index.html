@@ -252,7 +252,7 @@ html[data-low="1"] article img,html[data-low="1"] .tile img{display:none!importa
 // ЦЕНЫ: меняй только текст в кавычках после "value", "trend", "demand"
 const PRICES=[
 {"id": "a01", "name": "Турки спикермен", "value": "50", "trend": "Растет", "demand": "8/10", "desc": "Лучшая началка", "r": "Rare"},
-{"id": "a02", "name": "Страшный спикермен", "value": "20-25", "trend": "Стабильный", "demand": "5/10", "desc": "Нормальный", "r": "Rare"},
+{"id": "a02", "name": "Страшный спикермен", "value": "15", "trend": "Стабильный", "demand": "5/10", "desc": "Нормальный", "r": "Rare"},
 {"id": "a03", "name": "Остальные рарки", "value": "1-4", "trend": "Падает, никто не даст нечего", "demand": "00/10", "desc": "Плохие юниты", "r": "Rare"},
 {"id": "b01", "name": "Медик", "value": "40", "trend": "Растет", "demand": "8/10", "desc": "Хороший", "r": "Epic"},
 {"id": "b02", "name": "Памкин", "value": "100", "trend": "Стабильный", "demand": "5/10", "desc": "Неплохая ферма", "r": "Epic"},
@@ -273,11 +273,11 @@ const PRICES=[
 {"id": "d01", "name": "UTC (Upgraded Titan Camera man)", "value": "1000", "trend": "📈 Восходящий, быстро растёт", "demand": "6/10", "r": "Mythic"},
 {"id": "d02", "name": "UTS (Upgraded Titan Speaker man)", "value": "500", "trend": "Стабильный ", "demand": "7/10", "desc": "Неплохой ", "r": "Mythic"},
 {"id": "d03", "name": "Cinema (Titan Cinema)", "value": "300", "trend": "Падает", "demand": "4/10", "desc": "Не оч", "r": "Mythic"},
-{"id": "d04", "name": "Glitch", "value": "350", "trend": "Стабильный ", "demand": "6/10", "desc": "Неплохой ", "r": "Mythic"},
+{"id": "d04", "name": "Glitch", "value": "400", "trend": "Стабильный ", "demand": "6/10", "desc": "Неплохой ", "r": "Mythic"},
 {"id": "d05", "name": "Chef TV man", "value": "15000", "trend": "Растет", "demand": "8/10", "desc": "Нечего сказать", "r": "Mythic"},
-{"id": "d06", "name": "STTV (Sinister Titan TV Man)", "value": "2500-2000", "trend": "маленькое падаение", "demand": "9/10", "desc": "Хороший", "r": "Mythic"},
-{"id": "d07", "name": "Corrupted camera man", "value": "30000", "trend": "Падает", "demand": "5/10", "desc": "Нечего сказать", "r": "Mythic"},
-{"id": "d08", "name": "Santa", "value": "50-75", "trend": "Стабильный ", "demand": "10/10", "desc": "Лучшая ферма ", "r": "Mythic"},
+{"id": "d06", "name": "STTV (Sinister Titan TV Man)", "value": "2200", "trend": "маленькое падаение", "demand": "9/10", "desc": "Хороший", "r": "Mythic"},
+{"id": "d07", "name": "Corrupted camera man", "value": "28000", "trend": "Падает", "demand": "5/10", "desc": "Нечего сказать", "r": "Mythic"},
+{"id": "d08", "name": "Santa", "value": "50-75", "trend": "падает ", "demand": "10/10", "desc": "Лучшая ферма ", "r": "Mythic"},
 {"id": "e01", "name": "UTTV (Upgraded Titan TV Man)", "value": "12000", "trend": "Растет", "demand": "9/10", "desc": "Хороший", "r": "Godly"},
 {"id": "e02", "name": "Present", "value": "900", "trend": "падает", "demand": "5/10", "desc": "Мм даже не знаю", "r": "Godly"},
 {"id": "f01", "name": "Repair", "value": "1000", "trend": "Растет", "demand": "9/10", "desc": "", "r": "Exclusive"},
@@ -285,7 +285,7 @@ const PRICES=[
 {"id": "f03", "name": "Камера джетпак", "value": "200-150", "trend": "➖📈 Стабильный/медленно растёт", "demand": "7/10", "r": "Exclusive"},
 {"id": "f04", "name": "Титан камера", "value": "200", "trend": "➖📈 Стабильный/медленно растёт", "demand": "7/10", "r": "Exclusive"},
 {"id": "f05", "name": "Учёный тв", "value": "1000", "trend": "📈 Сильно растёт", "demand": "8-9/10", "r": "Exclusive"},
-{"id": "f06", "name": "Ученый камера", "value": "200-150", "trend": "➖📈 Стабильный/медленно растёт", "demand": "7/10", "r": "Exclusive"},
+{"id": "f06", "name": "Ученый камера", "value": "200", "trend": "➖📈 Стабильный/медленно растёт", "demand": "7/10", "r": "Exclusive"},
 {"id": "f07", "name": "Большой ученый камерамен", "value": "10-15 (мусор)", "r": "Exclusive"},
 {"id": "f08", "name": "TV spider", "value": "50000-45000", "trend": "📈 Сильно растёт", "demand": "8-9/10", "r": "Exclusive"},
 {"id": "f09", "name": "Инженер", "value": "33000", "trend": "📈 Сильно растёт", "demand": "8-9/10", "r": "Exclusive"},
@@ -293,10 +293,10 @@ const PRICES=[
 {"id": "f11", "name": "Спикер спайдер", "value": "5 (мусор)", "r": "Exclusive"},
 {"id": "f12", "name": "Щит камера", "value": "1000", "trend": "📈 Сильно растёт", "demand": "8-9/10", "r": "Exclusive"},
 {"id": "g01", "name": "Санта крейт", "value": "50", "r": "Crate"},
-{"id": "g02", "name": "Турки крейт", "value": "200-250", "r": "Crate", "trend": "Переплата/рост"},
+{"id": "g02", "name": "Турки крейт", "value": "300", "r": "Crate", "trend": "Переплата/рост"},
 {"id": "g03", "name": "Инженер крейт", "value": "1000", "r": "Crate", "trend": "Переплата/рост"},
-{"id": "g04", "name": "Страшный крейт", "value": "200-250", "r": "Crate", "trend": "Переплата/рост"},
-{"id": "g05", "name": "Спайдер крейт", "value": "200-150", "r": "Crate", "trend": "Переплата/рост"}
+{"id": "g04", "name": "Страшный крейт", "value": "300", "r": "Crate", "trend": "Переплата/рост"},
+{"id": "g05", "name": "Спайдер крейт", "value": "300-150", "r": "Crate", "trend": "Переплата/рост"}
 ];
 </script>
 <script>
