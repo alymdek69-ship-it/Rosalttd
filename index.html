@@ -165,7 +165,7 @@ html[data-low="1"] article img,html[data-low="1"] .tile img{display:none!importa
 <h1>LTTD FAN</h1>
 <p style="text-align:center;margin:0 0 6px;font-size:1.1rem">Владелец: Роза</p>
 <p><b>Цены Legacy Toilet Tower Defense.</b> Это фан-сайт с фан-ценами: всё это всего лишь моё мнение.</p>
-<div class="row" id="nav"><button type="button" data-p="prices">Валюты</button><button type="button" data-p="sign">Сигн валюты</button><button type="button" data-p="calc">Калькулятор</button><button type="button" data-p="trade">Трейды</button><button type="button" data-p="give">Что могут дать</button><button type="button" data-p="help">Поддержка</button><button type="button" data-p="news">Обновления</button><button type="button" data-p="set">⚙️ Настройки</button></div>
+<div class="row" id="nav"><button type="button" data-p="prices">Валюты</button><button type="button" data-p="sign">Сигн валюты</button><button type="button" data-p="calc">Калькулятор</button><button type="button" data-p="trade">Трейды</button><button type="button" data-p="give">Что могут дать</button><button type="button" data-p="help">Поддержка</button><button type="button" data-p="set">⚙️ Настройки</button></div>
 <section id="prices">
 <form id="f" hidden>
 <input name="name" placeholder="Персонаж или предмет" maxlength="60" required aria-label="Название">
@@ -206,11 +206,8 @@ html[data-low="1"] article img,html[data-low="1"] .tile img{display:none!importa
 <select id="hk" aria-label="Тема"><option>Предложка</option><option>Ошибка в цене</option><option>Проблема с трейдом</option><option>Попался скамер</option></select>
 <textarea id="ht" rows="4" maxlength="500" placeholder="Напиши здесь" aria-label="Сообщение" style="margin:8px 0"></textarea>
 <p>Если попался скамер: напиши его ник и что случилось, приложи скриншоты в Telegram. Пароли и коды никому не отправляй.</p>
-<label style="display:block;margin-bottom:8px">📎 Фото-пруфы<input id="hf" type="file" accept="image/*" multiple></label>
-<p id="hm"></p>
 <button type="button" id="hs">Отправить в Telegram</button>
 </section>
-
 <section id="set" hidden>
 <label style="display:block;margin-bottom:10px">Лов режим (слабый телефон)<select id="o-low"><option value="0">Выключен</option><option value="1">Включён</option></select></label>
 <p>Настройки сохраняются только на твоём устройстве.</p>
@@ -221,4 +218,6 @@ html[data-low="1"] article img,html[data-low="1"] .tile img{display:none!importa
 <label style="display:block;margin-top:10px">Декор<select id="c-deco"><option value="">Нет</option><option value="stars">Звёзды</option><option value="snow">Снег</option><option value="hearts">Сердечки</option></select></label>
 <label style="display:block;margin-top:10px">Цвет подсветки<input type="color" id="c-glow" value="#c26bff" style="height:48px;padding:4px"></label>
 <label style="display:block;margin-top:10px">Цвет текста<input type="color" id="c-text" value="#ffffff" style="height:48px;padding:4px"></label>
-<label style="display:block;margin-top:10px">Цвет кнопок<input type="color" id="c-btn" value="#e11d48" style="height:48px;padding:4px">
+<label style="display:block;margin-top:10px">Цвет кнопок<input type="color" id="c-btn" value="#e11d48" style="height:48px;padding:4px"></label>
+<label style="display:block;margin-top:10px">Цвет нажатой кнопки<input type="color" id="c-act" value="#7c3aed" style="height:48px;padding:4px"></label>
+<label style="display:block;margi
